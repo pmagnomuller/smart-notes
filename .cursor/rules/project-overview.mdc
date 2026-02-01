@@ -1,0 +1,12 @@
+---
+description: Smart Notes project layout and run commands
+alwaysApply: true
+---
+
+# Smart Notes — Project Overview
+
+- **App**: Single Streamlit app at [app.py](app.py). Run from repo root: `streamlit run app.py`.
+- **Transcript**: [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api); no YouTube API key. Handle `TranscriptsDisabled` and `NoTranscriptFound` → "This video has no captions available."
+- **Summarization**: Groq (`llama-3.1-8b-instant`); API key from `.env` as `GROQ_API_KEY`. If unset, app shows transcript only and warns.
+- **URLs**: Support `youtube.com/watch?v=ID` and `youtu.be/ID`. Invalid URL → "Invalid YouTube URL."
+- **Docs**: High-level layout and conventions → [AGENTS.md](AGENTS.md). Setup and usage → [README.md](README.md).

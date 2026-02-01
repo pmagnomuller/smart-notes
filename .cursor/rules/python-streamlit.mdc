@@ -1,0 +1,13 @@
+---
+description: Python and Streamlit conventions for Smart Notes
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Python & Streamlit Conventions
+
+- **Single app**: Keep main logic in [app.py](app.py); avoid splitting into many modules unless the change clearly warrants it.
+- **Streamlit**: Use `st.text_area` for URLs, `st.button("Get notes")`, `st.expander` per video, `st.spinner` for async steps. Show clear errors with `st.error`, config hints with `st.warning`.
+- **Transcript**: Use `YouTubeTranscriptApi.get_transcript(video_id)`; join segment `"text"`. Catch `TranscriptsDisabled` and `NoTranscriptFound`; do not use YouTube Data API or Whisper for this project.
+- **Env**: Load with `python-dotenv`; read `GROQ_API_KEY` from `os.environ`. Do not commit `.env`; use `.env.example` as template.
+- **Rate limiting**: Add a short delay (e.g. 1–2 s) between transcript requests for multiple URLs.
